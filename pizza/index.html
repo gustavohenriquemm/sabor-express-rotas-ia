@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pizzaria Bella Napoli - A melhor pizza artesanal da cidade com entrega rápida">
+    <title>Pizzaria Bella Napoli - A Melhor Pizza da Cidade</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body><div style="position:fixed;bottom:0;left:0;background:#172441;color:white;font-size:12px;padding:5px 12px;z-index:1100;pointer-events:none">Cardápio de teste · Sem cobrança</div>
+    <!-- Header Fixo -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon"></span>
+                <span class="logo-text">Bella Napoli</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn-cart-header" onclick="abrirCarrinho()">
+                    <svg aria-label="Carrinho" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></svg><span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="btn-pedido-header" onclick="scrollToSection('cta')">Peça Agora</button>
+            </div>
+            <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <nav class="mobile-menu" id="mobileMenu">
+        <a href="#hero" onclick="closeMenu()">Início</a>
+        <a href="#sabores" onclick="closeMenu()">Pizzas</a>
+        <a href="#bebidas" onclick="closeMenu()">Bebidas</a>
+        <a href="#diferenciais" onclick="closeMenu()">Diferenciais</a>
+        <a href="#cta" onclick="closeMenu()">Fazer Pedido</a>
+    </nav>
+
+    <!-- Seção Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">A Melhor Pizza da Cidade </h1>
+            <p class="hero-subtitle">Sabor artesanal, ingredientes frescos e entrega rápida.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('sabores')">VER CARDÁPIO</button>
+                <button class="btn btn-secondary" onclick="abrirCarrinho()">MEU CARRINHO</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Sabores -->
+    <section class="sabores" id="sabores">
+        <div class="container">
+            <h2 class="section-title">Pizzas artesanais</h2>
+            
+            <div class="pizza-grid">
+                <!-- Pizza 1 -->
+                <div class="pizza-card">
+                    <div class="pizza-image">
+                        <div class="disco sabor0" role="img" aria-label="Pizza inteira de Margherita"></div>
+                    </div>
+                    <div class="pizza-info">
+                        <h3 class="pizza-name"> Margherita</h3>
+                        <p class="pizza-description">Molho de tomate artesanal, mussarela fresca e manjericão.</p>
+                        <div class="pizza-footer">
+                            <span class="pizza-price">R$ 39,90</span>
+                            <button class="btn-add-cart" onclick="addToCart('Margherita', 39.90, 'pizza')">Adicionar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 2 -->
+                <div class="pizza-card">
+                    <div class="pizza-image">
+                        <div class="disco sabor1" role="img" aria-label="Pizza inteira de Calabresa"></div>
+                    </div>
+                    <div class="pizza-info">
+                        <h3 class="pizza-name"> Calabresa Especial</h3>
+                        <p class="pizza-description">Calabresa fatiada, cebola roxa e azeitonas.</p>
+                        <div class="pizza-footer">
+                            <span class="pizza-price">R$ 44,90</span>
+                            <button class="btn-add-cart" onclick="addToCart('Calabresa Especial', 44.90, 'pizza')">Adicionar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 3 -->
+                <div class="pizza-card">
+                    <div class="pizza-image">
+                        <div class="disco sabor2" role="img" aria-label="Pizza inteira de Quatro Queijos"></div>
+                    </div>
+                    <div class="pizza-info">
+                        <h3 class="pizza-name"> Quatro Queijos</h3>
+                        <p class="pizza-description">Mussarela, parmesão, gorgonzola e catupiry.</p>
+                        <div class="pizza-footer">
+                            <span class="pizza-price">R$ 49,90</span>
+                            <button class="btn-add-cart" onclick="addToCart('Quatro Queijos', 49.90, 'pizza')">Adicionar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 4 -->
+                <div class="pizza-card">
+                    <div class="pizza-image">
+                        <div class="disco sabor3" role="img" aria-label="Pizza inteira de Frango com Catupiry"></div>
+                    </div>
+                    <div class="pizza-info">
+                        <h3 class="pizza-name"> Frango com Catupiry</h3>
+                        <p class="pizza-description">Frango desfiado temperado e catupiry cremoso.</p>
+                        <div class="pizza-footer">
+                            <span class="pizza-price">R$ 46,90</span>
+                            <button class="btn-add-cart" onclick="addToCart('Frango com Catupiry', 46.90, 'pizza')">Adicionar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Bebidas -->
+    <section class="bebidas" id="bebidas">
+        <div class="container">
+            <h2 class="section-title">Bebidas</h2>
+            
+            <div class="bebidas-grid">
+                <!-- Bebida 1 -->
+                <div class="bebida-card">
+                    <div class="bebida-image">
+                        <img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400&h=300&fit=crop" alt="Coca-Cola 2L">
+                    </div>
+                    <div class="bebida-info">
+                        <h3 class="bebida-name"> Coca-Cola 2L</h3>
+                        <p class="bebida-description">Refrigerante gelado.</p>
+                        <div class="bebida-footer">
+                            <span class="bebida-price">R$ 10,90</span>
+                            <button class="btn-add-cart" onclick="addToCart('Coca-Cola 2L', 10.90, 'bebida')">Adicionar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bebida 2 -->
+                <div class="bebida-card">
+                    <div class="bebida-image">
+                        <img src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400&h=300&fit=crop" alt="Guaraná 2L">
+                    </div>
+                    <div class="bebida-info">
+                        <h3 class="bebida-name"> Guaraná 2L</h3>
+                        <p class="bebida-description">Refrigerante gelado.</p>
+                        <div class="bebida-footer">
+                            <span class="bebida-price">R$ 9,90</span>
+                            <button class="btn-add-cart" onclick="addToCart('Guaraná 2L', 9.90, 'bebida')">Adicionar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bebida 3 -->
+                <div class="bebida-card">
+                    <div class="bebida-image">
+                        <img src="https://images.unsplash.com/photo-1437418747212-8d9709afab22?w=400&h=300&fit=crop" alt="Suco Natural 500ml">
+                    </div>
+                    <div class="bebida-info">
+                        <h3 class="bebida-name"> Suco Natural 500ml</h3>
+                        <p class="bebida-description">Laranja ou limão.</p>
+                        <div class="bebida-footer">
+                            <span class="bebida-price">R$ 8,90</span>
+                            <button class="btn-add-cart" onclick="addToCart('Suco Natural 500ml', 8.90, 'bebida')">Adicionar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bebida 4 -->
+                <div class="bebida-card">
+                    <div class="bebida-image">
+                        <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=400&h=300&fit=crop" alt="Água Mineral 500ml">
+                    </div>
+                    <div class="bebida-info">
+                        <h3 class="bebida-name"> Água Mineral 500ml</h3>
+                        <p class="bebida-description">Água mineral gelada.</p>
+                        <div class="bebida-footer">
+                            <span class="bebida-price">R$ 3,50</span>
+                            <button class="btn-add-cart" onclick="addToCart('Água Mineral 500ml', 3.50, 'bebida')">Adicionar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Diferenciais -->
+    <section class="diferenciais" id="diferenciais">
+        <div class="container">
+            <h2 class="section-title">Por que escolher a Bella Napoli?</h2>
+            
+            <div class="diferenciais-grid">
+                <div class="diferencial-card">
+                    <div class="diferencial-icon"></div>
+                    <h3 class="diferencial-title">Forno a Lenha</h3>
+                    <p class="diferencial-text">Nossas pizzas são assadas em forno a lenha tradicional, garantindo aquele sabor único e inigualável.</p>
+                </div>
+
+                <div class="diferencial-card">
+                    <div class="diferencial-icon"></div>
+                    <h3 class="diferencial-title">Ingredientes Frescos</h3>
+                    <p class="diferencial-text">Utilizamos apenas ingredientes selecionados e frescos diariamente para oferecer a melhor qualidade.</p>
+                </div>
+
+                <div class="diferencial-card">
+                    <div class="diferencial-icon"></div>
+                    <h3 class="diferencial-title">Entrega Rápida</h3>
+                    <p class="diferencial-text">Sua pizza chega quentinha e crocante em até 40 minutos. Pontualidade é nossa prioridade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção CTA Final -->
+    <section class="cta" id="cta">
+        <div class="container">
+            <h2 class="cta-title">Peça agora e receba quentinha na sua casa!</h2>
+            <button class="btn btn-cta" onclick="abrirCarrinho()">VER MEU CARRINHO</button>
+            
+            <div class="contact-buttons">
+                <a href="https://wa.me/5511999999999?text=Olá! Gostaria de fazer um pedido" class="contact-btn whatsapp" target="_blank">
+                    <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    </svg>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="tel:+5511999999999" class="contact-btn phone">
+                    <span class="contact-icon"></span>
+                    <span>(11) 99999-9999</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="footer-logo-icon"></span>
+                        <span class="footer-logo-text">Bella Napoli</span>
+                    </div>
+                    <p class="footer-tagline">A melhor pizza artesanal da cidade</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Contato</h3>
+                    <div class="footer-info">
+                        <div class="footer-item">
+                            <span class="footer-icon"></span>
+                            <p>Rua das Pizzas, 123 – Centro</p>
+                        </div>
+                        <div class="footer-item">
+                            <span class="footer-icon"></span>
+                            <p>(11) 99999-9999</p>
+                        </div>
+                        <div class="footer-item">
+                            <span class="footer-icon"></span>
+                            <p>Todos os dias das 18h às 23h</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Redes Sociais</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/5511999999999" class="social-link" aria-label="WhatsApp" target="_blank">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 Pizzaria Bella Napoli - Todos os direitos reservados</p>
+                <p class="footer-dev">Site de demonstração para portfólio</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal do Carrinho -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-overlay" onclick="fecharCarrinho()"></div>
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2> Meu Carrinho</h2>
+                <button class="close-cart" onclick="fecharCarrinho()">&times;</button>
+            </div>
+            
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">
+                    <span class="empty-icon"></span>
+                    <p>Seu carrinho está vazio</p>
+                </div>
+            </div>
+            
+            <div class="cart-summary" id="cartSummary" style="display: none;">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">R$ 0,00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Taxa de entrega:</span>
+                    <span>R$ 5,00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="total">R$ 0,00</span>
+                </div>
+            </div>
+            
+            <div class="cart-actions" id="cartActions" style="display: none;">
+                <button class="btn-finalizar" onclick="irParaCheckout()">Finalizar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Sugestão de Bebidas -->
+    <div class="bebidas-modal" id="bebidasModal">
+        <div class="bebidas-overlay" onclick="fecharBebidasModal()"></div>
+        <div class="bebidas-content">
+            <button class="close-bebidas" onclick="fecharBebidasModal()">&times;</button>
+            
+            <div class="bebidas-header">
+                <span class="bebidas-icon"></span>
+                <h3>Que tal uma bebida gelada?</h3>
+                <p>Complete seu pedido com nossas bebidas!</p>
+            </div>
+
+            <div class="bebidas-quick-list">
+                <div class="bebida-quick-card" onclick="addToCartFromModal('Coca-Cola 2L', 10.00, 'bebida'); fecharBebidasModal();">
+                    <div class="bebida-quick-img"></div>
+                    <div class="bebida-quick-info">
+                        <span class="bebida-quick-name">Coca-Cola 2L</span>
+                        <span class="bebida-quick-price">R$ 10,00</span>
+                    </div>
+                    <button class="btn-quick-add">+</button>
+                </div>
+
+                <div class="bebida-quick-card" onclick="addToCartFromModal('Guaraná 2L', 9.00, 'bebida'); fecharBebidasModal();">
+                    <div class="bebida-quick-img"></div>
+                    <div class="bebida-quick-info">
+                        <span class="bebida-quick-name">Guaraná 2L</span>
+                        <span class="bebida-quick-price">R$ 9,00</span>
+                    </div>
+                    <button class="btn-quick-add">+</button>
+                </div>
+
+                <div class="bebida-quick-card" onclick="addToCartFromModal('Suco Natural', 8.00, 'bebida'); fecharBebidasModal();">
+                    <div class="bebida-quick-img"></div>
+                    <div class="bebida-quick-info">
+                        <span class="bebida-quick-name">Suco Natural</span>
+                        <span class="bebida-quick-price">R$ 8,00</span>
+                    </div>
+                    <button class="btn-quick-add">+</button>
+                </div>
+
+                <div class="bebida-quick-card" onclick="addToCartFromModal('Água Mineral', 3.00, 'bebida'); fecharBebidasModal();">
+                    <div class="bebida-quick-img"></div>
+                    <div class="bebida-quick-info">
+                        <span class="bebida-quick-name">Água Mineral</span>
+                        <span class="bebida-quick-price">R$ 3,00</span>
+                    </div>
+                    <button class="btn-quick-add">+</button>
+                </div>
+            </div>
+
+            <div class="bebidas-actions">
+                <button class="btn-ver-todas" onclick="scrollToSection('bebidas'); fecharBebidasModal();">Ver Todas as Bebidas</button>
+                <button class="btn-nao-obrigado" onclick="fecharBebidasModal()">Não, obrigado</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Checkout -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-content">
+            <div class="checkout-header">
+                <button class="btn-voltar" onclick="voltarParaCarrinho()">← Voltar</button>
+                <h2>Finalizar Pedido</h2>
+                <button class="close-checkout" onclick="fecharCheckout()">&times;</button>
+            </div>
+
+            <!-- Indicador de Progresso -->
+            <div class="steps-indicator">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Dados</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Endereço</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Pagamento</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Revisar</div>
+                </div>
+            </div>
+            
+            <div class="checkout-body">
+                <form id="checkoutForm">
+                    <!-- Etapa 1: Dados Pessoais -->
+                    <div class="checkout-step active" data-step="1">
+                        <div class="step-content">
+                            <div class="step-icon"></div>
+                            <h3>Seus Dados</h3>
+                            <p class="step-description">Precisamos dessas informações para contato</p>
+                            
+                            <div class="form-group">
+                                <label>Nome Completo *</label>
+                                <input type="text" id="nome" placeholder="Digite seu nome completo" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Telefone *</label>
+                                <input type="tel" id="telefone" placeholder="(00) 00000-0000" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 2: Endereço -->
+                    <div class="checkout-step" data-step="2">
+                        <div class="step-content">
+                            <div class="step-icon"></div>
+                            <h3>Endereço de Entrega</h3>
+                            <p class="step-description">Para onde vamos entregar sua pizza?</p>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>CEP *</label>
+                                    <input type="text" id="cep" placeholder="00000-000" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Cidade *</label>
+                                    <input type="text" id="cidade" placeholder="Sua cidade" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Rua *</label>
+                                <input type="text" id="rua" placeholder="Nome da rua" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Número *</label>
+                                    <input type="text" id="numero" placeholder="Nº" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Bairro *</label>
+                                    <input type="text" id="bairro" placeholder="Bairro" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Complemento</label>
+                                <input type="text" id="complemento" placeholder="Apto, bloco, etc (opcional)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 3: Pagamento -->
+                    <div class="checkout-step" data-step="3">
+                        <div class="step-content">
+                            <div class="step-icon"></div>
+                            <h3>Forma de Pagamento</h3>
+                            <p class="step-description">Como você prefere pagar?</p>
+                            
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="pagamento" value="dinheiro" checked onchange="mostrarCamposPagamento()">
+                                    <span class="payment-card">
+                                        <span class="payment-icon"></span>
+                                        <span>Dinheiro</span>
+                                    </span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="pagamento" value="cartao" onchange="mostrarCamposPagamento()">
+                                    <span class="payment-card">
+                                        <span class="payment-icon"></span>
+                                        <span>Cartão</span>
+                                    </span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="pagamento" value="pix" onchange="mostrarCamposPagamento()">
+                                    <span class="payment-card">
+                                        <span class="payment-icon"></span>
+                                        <span>PIX</span>
+                                    </span>
+                                </label>
+                            </div>
+
+                            <div id="camposPagamento">
+                                <div id="campoDinheiro" class="payment-details">
+                                    <div class="form-group">
+                                        <label>Troco para quanto?</label>
+                                        <input type="text" id="troco" placeholder="R$ 0,00">
+                                    </div>
+                                </div>
+                                <div id="campoCartao" class="payment-details" style="display: none;">
+                                    <div class="form-group">
+                                        <label>Número do Cartão</label>
+                                        <input type="text" placeholder="0000 0000 0000 0000" maxlength="19">
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Validade</label>
+                                            <input type="text" placeholder="MM/AA" maxlength="5">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>CVV</label>
+                                            <input type="text" placeholder="000" maxlength="3">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="campoPix" class="payment-details" style="display: none;">
+                                    <div class="pix-info">
+                                        <p> Após confirmar, você receberá o QR Code do PIX</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 4: Revisão -->
+                    <div class="checkout-step" data-step="4">
+                        <div class="step-content">
+                            <div class="step-icon"></div>
+                            <h3>Revisar Pedido</h3>
+                            <p class="step-description">Confira se está tudo correto</p>
+                            
+                            <div class="review-section">
+                                <h4> Dados Pessoais</h4>
+                                <div class="review-info">
+                                    <p><strong>Nome:</strong> <span id="reviewNome"></span></p>
+                                    <p><strong>Telefone:</strong> <span id="reviewTelefone"></span></p>
+                                </div>
+                            </div>
+
+                            <div class="review-section">
+                                <h4> Endereço de Entrega</h4>
+                                <div class="review-info">
+                                    <p id="reviewEndereco"></p>
+                                </div>
+                            </div>
+
+                            <div class="review-section">
+                                <h4> Pagamento</h4>
+                                <div class="review-info">
+                                    <p id="reviewPagamento"></p>
+                                </div>
+                            </div>
+
+                            <div class="review-section">
+                                <h4> Itens do Pedido</h4>
+                                <div id="reviewItens" class="review-items"></div>
+                            </div>
+
+                            <div class="checkout-total">
+                                <div class="summary-row">
+                                    <span>Subtotal:</span>
+                                    <span id="checkoutSubtotal">R$ 0,00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Taxa de entrega:</span>
+                                    <span>R$ 5,00</span>
+                                </div>
+                                <div class="summary-row total">
+                                    <span>Total:</span>
+                                    <span id="checkoutTotal">R$ 0,00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Botões de Navegação -->
+            <div class="checkout-actions">
+                <button type="button" class="btn-step btn-prev" onclick="voltarEtapa()" style="display: none;">
+                    ← Voltar
+                </button>
+                <button type="button" class="btn-step btn-next" onclick="proximaEtapa()">
+                    Próximo →
+                </button>
+                <button type="button" class="btn-confirmar-pedido" onclick="confirmarPedido()" style="display: none;">
+                    Confirmar Pedido 
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Sucesso -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h2>Pedido Realizado!</h2>
+            <p class="pedido-numero">Pedido <span id="numeroPedido">#1001</span></p>
+            <p class="success-message">Seu pedido foi confirmado e já está sendo preparado com muito carinho!</p>
+            <div class="success-actions">
+                <button class="btn-whatsapp-final" onclick="enviarPedidoWhatsApp()">
+                    <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    </svg>
+                    Enviar no WhatsApp
+                </button>
+                <button class="btn-novo-pedido" onclick="novoPedido()">Fazer Novo Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup de Refrigerante -->
+    <div class="popup-bebida" id="popupBebida">
+        <div class="popup-content">
+            <h3> Que tal uma bebida?</h3>
+            <p>Adicione um refrigerante gelado ao seu pedido!</p>
+            <div class="popup-bebidas">
+                <button class="popup-bebida-item" onclick="adicionarBebidaPopup('Coca-Cola 2L', 10.90)">
+                    <span></span>
+                    <span>Coca-Cola 2L</span>
+                    <span>R$ 10,90</span>
+                </button>
+                <button class="popup-bebida-item" onclick="adicionarBebidaPopup('Guaraná 2L', 9.90)">
+                    <span></span>
+                    <span>Guaraná 2L</span>
+                    <span>R$ 9,90</span>
+                </button>
+            </div>
+            <button class="btn-popup-fechar" onclick="fecharPopupBebida()">Não, obrigado</button>
+        </div>
+    </div>
+
+    <!-- Notificação -->
+    <div class="notification" id="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <style>dialog{margin:auto;width:min(92vw,430px);padding:24px;border:0;border-radius:20px;color:#23243c}dialog::backdrop{background:#0008}dialog select,dialog button{width:100%;padding:12px;border-radius:10px;margin:8px 0;font:inherit}dialog button{background:#c52d18;color:white;border:0;cursor:pointer}dialog p{margin:12px 0}</style><dialog id="delivery"><h2>Entrega de teste</h2><p id="items"></p>Selecione uma rua em Embu das Artes<select id="dest"><option value="">Escolher rua</option><option value="2428">Alameda Fernando Batista Medina</option><option value="2548">Alameda Tipuanas</option><option value="1754">Alameda dos Cedros</option><option value="913">Alameda dos Ipês</option><option value="1758">Alameda dos Jacarandas</option><option value="2502">Avenida Elias Yazbek</option><option value="2522">Avenida Fernando Batista Medina</option><option value="2482">Avenida Isaltino Victor de Moraes</option><option value="1871">Avenida Jacinto Ribeiro</option><option value="2372">Avenida João Batista Medina</option><option value="2437">Avenida São Paulo</option><option value="2567">Avenida Vereador Jorge de Souza</option><option value="268">Beco do Galvão</option><option value="1998">Estrada Kaiko</option><option value="2579">Estrada Professor Cãndido Motta Filho</option><option value="1046">Estrada dos Orquidófilos</option><option value="2193">Estrada para Votorantim</option><option value="1044">Praça Alberto da Veiga Guignard</option><option value="2017">Rua 1 de Maio</option><option value="2023">Rua 24 de Agosto</option><option value="2121">Rua Adelardo Caiuby</option><option value="172">Rua Alagoas</option><option value="2492">Rua Alberto Giosa</option><option value="1975">Rua Aleardo Carpi</option><option value="1355">Rua Alexandre Kanduo</option><option value="1014">Rua Alexandrina Bechara Bassith</option><option value="1022">Rua Almeida Júnior</option><option value="427">Rua Amazonas</option><option value="910">Rua Andronico dos Prazeres Gonçalves</option><option value="2197">Rua Andrônico dos Prazeres Gonçalves</option><option value="1002">Rua Antenor Carlos Vaz</option><option value="2395">Rua Bahia</option><option value="1678">Rua Belo Horizonte</option><option value="2139">Rua Carmem Miranda</option><option value="1968">Rua Casa da Benção</option><option value="605">Rua Castro Alves</option><option value="121">Rua Claudionor Assis Dias</option><option value="2564">Rua Cometa</option><option value="1766">Rua Constelação</option><option value="2560">Rua Copicchia</option><option value="1169">Rua Cássio M Boi</option><option value="2288">Rua Cândido Portinari</option><option value="1244">Rua Dalve de Oliveira</option><option value="2478">Rua Domingos de Paschoal</option><option value="1484">Rua Dona Aurora Amaral de Araújo</option><option value="1011">Rua Dona Bernardina</option><option value="1110">Rua Dona Jandira Sodré</option><option value="1711">Rua Emílio Di Cavalcanti</option><option value="405">Rua Francisco Alves</option><option value="2458">Rua Francisco Júlio de Castro</option><option value="542">Rua Francisco Simões Gonçalves</option><option value="1717">Rua Georgina Albuquerque</option><option value="1280">Rua Ghers Stemberg Isidoro</option><option value="818">Rua José de Alencar</option><option value="1773">Rua Jupiter</option><option value="1028">Rua Largo Vinte e Um de Abril</option><option value="2468">Rua Lazar Segall</option><option value="1020">Rua Licia Borges</option><option value="2430">Rua Luiz de Almeida Carvalho</option><option value="2109">Rua Lívio Abramo</option><option value="1017">Rua Machado de Assis</option><option value="2400">Rua Mar Indíco</option><option value="2281">Rua Mar Vermelho</option><option value="2306">Rua Mato Grosso</option><option value="1748">Rua Matões</option><option value="643">Rua Mercurio</option><option value="2126">Rua Minas Gerais</option><option value="1900">Rua Muni Steinberg</option><option value="868">Rua Netuno</option><option value="2422">Rua Nossa Senhora do Rosário</option><option value="1282">Rua Oswaldo Bellintani</option><option value="2593">Rua Padre Belchior de Pontes</option><option value="1367">Rua Padre João Alvares</option><option value="2557">Rua Paraná</option><option value="2417">Rua Paulo do Vale</option><option value="450">Rua Pernambuco</option><option value="381">Rua Piauí</option><option value="898">Rua Plutão</option><option value="1436">Rua Pola de Rezende</option><option value="2589">Rua Quirinho da Silva</option><option value="1817">Rua Ranulfo Lira</option><option value="1038">Rua Rebolo Gonzales</option><option value="1934">Rua Rio Grande do Norte</option><option value="400">Rua Rio Grande do Sul</option><option value="195">Rua Rio de Janeiro</option><option value="707">Rua Salim Neme Bassith</option><option value="1963">Rua Santa Catarina</option><option value="749">Rua Saturno</option><option value="1770">Rua Seity Kikuty</option><option value="323">Rua Sergipe</option><option value="854">Rua Solano Trindade</option><option value="1532">Rua São Luiz</option><option value="1007">Rua Tarsila do Amaral</option><option value="2477">Rua Tarsila do Amarel</option><option value="488">Rua Thomaz Santa Rosa</option><option value="1999">Rua Venus</option><option value="303">Rua Vicente Celestino</option><option value="522">Rua Yoshiya Takaoka</option><option value="2491">Rua da Emancipação</option><option value="1033">Rua da Matriz</option><option value="1652">Rua da Repartição</option><option value="1875">Rua do Virgilio</option><option value="1225">Rua dos Advogados</option><option value="2131">Rua dos Agronomos</option><option value="2584">Rua dos Artistas</option><option value="1217">Rua dos Bancários</option><option value="1212">Rua dos Diplomatas</option><option value="1219">Rua dos Economistas</option><option value="1735">Rua dos Edificadores</option><option value="1209">Rua dos Técnicos</option><option value="27">Vereda das Hortências</option><option value="1634">Vereda das Tulipas</option><option value="1736">Viela Dulce Maria</option></select><small>Simulação sem cobrança ou entrega física. Pontos na mesma rua são agrupados.</small><p id="message"></p><button id="sendOrder">Confirmar pedido de teste</button><button onclick="this.parentNode.close()">Voltar</button></dialog><dialog id="done"><h2 id="receipt"></h2><p>Simulação concluída. Nenhuma cobrança foi feita.</p><button onclick="this.parentNode.close()">Fechar</button></dialog><script src="script.js?v=5"></script>
+  
+</body>
+</html>

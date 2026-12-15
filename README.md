@@ -1,6 +1,6 @@
 # Rota Inteligente | Sabor Express
 
-**Artificial Intelligence Fundamentals** · [Abrir o painel e acessar o cardápio integrado](https://sabor-express-rotas-ia.vercel.app/)
+**Artificial Intelligence Fundamentals** · [Abrir o painel e acessar o cardápio integrado](https://sabor-express-rotas-ia.vercel.app/) · [Assistir ao Vídeo Pitch (YouTube)](https://youtu.be/6nn0zpsbHV8)
 
 ## Problema e objetivo
 

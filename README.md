@@ -28,7 +28,15 @@ A figura simplifica os sentidos para facilitar a leitura. O motor respeita as di
 - **K-Means.** A função `zonas` de `motor.js` inicializa o primeiro centro com o primeiro pedido e os demais com os pontos mais distantes do centro mais próximo. Alterna atribuição pela distância euclidiana e atualização das médias. Se um grupo esvaziar, recebe um ponto do maior grupo. Para quando os grupos se estabilizam ou após 100 ciclos. Não exige exemplos rotulados.
 - **A estrela (A*).** A função `astar` seleciona a menor soma entre o tempo acumulado e a estimativa restante. A heurística de dois minutos por quilômetro em linha reta é admissível no modelo, pois nenhuma via supera 30 km/h. Os predecessores permitem reconstruir a geometria. Cada par ordenado fica em memória durante o cálculo atual.
 - **Held–Karp.** Em `ordenar`, cada estado contém a posição atual e uma máscara das paradas pendentes. Para cada próxima parada possível, soma-se o tempo até ela ao melhor custo do estado restante. Sem pendências, o custo é voltar ao restaurante. A programação dinâmica encontra a ordem ótima dentro do grupo fixado. Não garante a melhor divisão global.
-- **Integração.** A pasta `pizza/` contém o cardápio adaptado de [Bella Napoli](https://github.com/gustavohenriquemm/pizzaria-bella-napoli). A função `api/pedidos.js` valida os itens e o destino e usa Vercel Blob privado. O painel `index.html` e `app.js` converte os pedidos em paradas, exibe o mapa Leaflet e permite exportar as sequências.
+- **Integração e busca de endereços.** A pasta `pizza/` contém o cardápio adaptado de [Bella Napoli](https://github.com/gustavohenriquemm/pizzaria-bella-napoli) com formulário completo de entrega (nome, telefone, CEP com ViaCEP, cidade, bairro, número e complemento). A função `api/buscar-rua.js` consulta ViaCEP e OpenStreetMap Nominatim em tempo real no raio de Embu das Artes, Taboão da Serra e Pirajuçara, vinculando cada endereço ao ponto correspondente no grafo. A função `api/pedidos.js` valida os itens e o destino e usa Vercel Blob privado. O painel `index.html` e `app.js` converte os pedidos em paradas, exibe o mapa Leaflet e permite exportar as sequências.
+
+## Prints do sistema
+
+![Cardápio Bella Napoli — Hero editorial](docs/print_pizzaria.png)
+
+![Formulário completo com busca de CEP e ruas na região](docs/print_formulario.png)
+
+![Painel administrativo Sabor Express com rotas otimizadas em Embu das Artes](docs/print_painel.png)
 
 ## Experimentos e resultados
 

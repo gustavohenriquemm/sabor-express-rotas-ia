@@ -725,3 +725,218 @@ if(!r.ok)throw Error(r.status===409?'Fila cheia. Solicite outro link à pizzaria
 let data=await r.json();carrinho=[];salvarCarrinhoNoLocalStorage();updateCartCount();
 document.getElementById('delivery').close();document.getElementById('receipt').textContent='Pedido #'+data.id.slice(-5).toUpperCase()+' enviado ao Sabor Express!';document.getElementById('done').showModal();code=null;msg.textContent=''
 }catch(e){msg.textContent=e.message}finally{this.disabled=false}};
+
+
+// Busca avançada de endereço (CEP ViaCEP + Embu das Artes, Taboão da Serra e Pirajuçara)
+(function initAdvancedAddressSearch() {
+  const destSel = document.getElementById('dest');
+  const cepEl = document.getElementById('delCep');
+  const btnCep = document.getElementById('btnCep');
+  const cidadeEl = document.getElementById('delCidade');
+  const bairroEl = document.getElementById('delBairro');
+  const buscaEl = document.getElementById('delBusca');
+  const suggestEl = document.getElementById('delSuggest');
+  const statusEl = document.getElementById('delStatus');
+  if (!destSel || !buscaEl || !suggestEl || typeof destSel.options === 'undefined') return;
+
+  const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+  // Base combinada: todas as ruas do grafo de Embu das Artes + principais vias de Taboão da Serra e Pirajuçara
+  const embuStreets = Array.from(destSel.options)
+    .filter((o) => o.value)
+    .map((o) => ({ label: o.text, bairro: 'Região Central', cidade: 'Embu das Artes', uf: 'SP', node: o.value }));
+
+  const regionalStreets = [
+    { label: 'Estrada Kizaemon Takeuti', bairro: 'Pirajuçara', cidade: 'Taboão da Serra', uf: 'SP', node: '2502' },
+    { label: 'Avenida Aprígio Bezerra da Silva (BR-116)', bairro: 'Parque Assunção / Centro', cidade: 'Taboão da Serra', uf: 'SP', node: '2567' },
+    { label: 'Avenida Paulo Ayres', bairro: 'Parque Pinheiros', cidade: 'Taboão da Serra', uf: 'SP', node: '2502' },
+    { label: 'Estrada São Francisco', bairro: 'Jardim Henriqueta', cidade: 'Taboão da Serra', uf: 'SP', node: '2567' },
+    { label: 'Avenida José André de Moraes', bairro: 'Jardim Monte Alegre', cidade: 'Taboão da Serra', uf: 'SP', node: '2502' },
+    { label: 'Rua do Tesouro', bairro: 'Parque Industrial / Centro', cidade: 'Taboão da Serra', uf: 'SP', node: '2567' },
+    { label: 'Avenida Intercontinental', bairro: 'Jardim Intercontinental', cidade: 'Taboão da Serra', uf: 'SP', node: '2502' },
+    { label: 'Rua Jovina de Carvalho Dau', bairro: 'Jardim Maria Rosa', cidade: 'Taboão da Serra', uf: 'SP', node: '2567' },
+    { label: 'Avenida Cid Nelson Jordano', bairro: 'Jardim Salete', cidade: 'Taboão da Serra', uf: 'SP', node: '2502' },
+    { label: 'Rua Henrique Robba', bairro: 'Jardim Mituzi', cidade: 'Taboão da Serra', uf: 'SP', node: '2502' },
+    { label: 'Avenida Ibirama', bairro: 'Parque Industrial Daci / Pirajuçara', cidade: 'Taboão da Serra', uf: 'SP', node: '2579' },
+    { label: 'Rua Luís Antônio de Andrade Vieira', bairro: 'Jardim Trianon', cidade: 'Taboão da Serra', uf: 'SP', node: '2502' },
+    { label: 'Avenida Aimará', bairro: 'Parque Pirajuçara', cidade: 'Embu das Artes', uf: 'SP', node: '2579' },
+    { label: 'Estrada de Itapecerica (Pirajuçara)', bairro: 'Pirajuçara / Campo Limpo', cidade: 'Pirajuçara', uf: 'SP', node: '2579' },
+    { label: 'Rua Augusto de Almeida Batista', bairro: 'Jardim São Marcos', cidade: 'Embu das Artes', uf: 'SP', node: '2502' },
+    { label: 'Avenida Rotary', bairro: 'Parque Luiza / Centro', cidade: 'Embu das Artes', uf: 'SP', node: '2139' },
+    { label: 'Avenida Jorge Alfredo Camasmie', bairro: 'Parque Industrial', cidade: 'Embu das Artes', uf: 'SP', node: '2567' },
+    { label: 'Avenida Hélio Ossamu Daikuara', bairro: 'Jardim Vista Alegre', cidade: 'Embu das Artes', uf: 'SP', node: '2502' },
+  ];
+
+  const allAddresses = [...embuStreets, ...regionalStreets];
+  const numeroEl = document.getElementById('delNumero');
+  let searchTimer = null;
+  let searchSeq = 0;
+
+  function setStatus(text, kind) {
+    if (!statusEl) return;
+    statusEl.textContent = text;
+    statusEl.className = 'del-status' + (kind ? ' ' + kind : '');
+  }
+
+  function mapToNearestNode(streetName, cityName, bairroName) {
+    const q = norm(streetName);
+    const exact = embuStreets.find((s) => norm(s.label) === q || (q.length > 4 && norm(s.label).includes(q)));
+    if (exact) return exact.node;
+    const reg = regionalStreets.find((s) => norm(s.label).includes(q) || (bairroName && norm(s.bairro).includes(norm(bairroName))));
+    if (reg) return reg.node;
+    const c = norm(cityName) + ' ' + norm(bairroName);
+    if (c.includes('pirajucara')) return '2579';
+    if (c.includes('taboao')) return '2502';
+    if (c.includes('magal') || c.includes('tingidor') || c.includes('carmem')) return '2139';
+    return '2437';
+  }
+
+  function applySelection(item) {
+    buscaEl.value = item.label;
+    if (bairroEl && item.bairro) bairroEl.value = item.bairro;
+    if (cidadeEl && item.cidade) {
+      const cn = norm(item.cidade + ' ' + (item.bairro || ''));
+      if (cn.includes('pirajucara')) cidadeEl.value = 'Pirajuçara';
+      else if (cn.includes('taboao')) cidadeEl.value = 'Taboão da Serra';
+      else cidadeEl.value = 'Embu das Artes';
+    }
+    if (cepEl && item.cep && !cepEl.value) cepEl.value = item.cep;
+    if (numeroEl && item.numero && !numeroEl.value) numeroEl.value = item.numero;
+    destSel.value = item.node;
+    suggestEl.classList.remove('open');
+    const optText = destSel.options[destSel.selectedIndex]?.text || item.label;
+    setStatus('✓ Endereço selecionado: ' + item.label + (item.bairro ? ' · ' + item.bairro : '') + ' (' + item.cidade + ' - SP) · Rota: ' + optText, 'ok');
+  }
+
+  function showSuggestionItems(items) {
+    suggestEl.innerHTML = '';
+    if (!items.length) {
+      suggestEl.classList.remove('open');
+      return;
+    }
+    for (const item of items.slice(0, 10)) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'del-suggest-item';
+      btn.innerHTML = item.label + '<small>' + (item.bairro || 'Região') + ' · ' + item.cidade + ' - ' + (item.uf || 'SP') + (item.cep ? ' · CEP ' + item.cep : '') + '</small>';
+      btn.onclick = () => applySelection(item);
+      suggestEl.appendChild(btn);
+    }
+    suggestEl.classList.add('open');
+  }
+
+  async function searchRemoteStreets(rawQuery, seq, localMatches) {
+    try {
+      const resp = await fetch('/api/buscar-rua?q=' + encodeURIComponent(rawQuery));
+      if (!resp.ok || seq !== searchSeq) return;
+      const rows = await resp.json();
+      if (!Array.isArray(rows) || seq !== searchSeq) return;
+      const merged = [...localMatches];
+      const seen = new Set(merged.map((m) => norm(m.label + '|' + m.cidade)));
+      for (const row of rows) {
+        const key = norm(row.label + '|' + row.cidade);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        merged.push({
+          ...row,
+          node: mapToNearestNode(row.label, row.cidade, row.bairro),
+        });
+      }
+      if (merged.length) {
+        showSuggestionItems(merged);
+      } else {
+        suggestEl.innerHTML = '<div style="padding:10px 12px;font-size:13px;color:#64748b">Nenhuma rua encontrada no raio de Embu das Artes, Taboão da Serra e Pirajuçara.</div>';
+        suggestEl.classList.add('open');
+      }
+    } catch {}
+  }
+
+  function renderSuggestions(query) {
+    const raw = String(query || '').trim();
+    const numMatch = raw.match(/^(.*?)[\s,]+(\d+[a-zA-Z]?)$/);
+    const streetQuery = (numMatch ? numMatch[1] : raw).trim();
+    const typedNum = numMatch ? numMatch[2] : '';
+    const q = norm(streetQuery);
+    const cityFilter = cidadeEl ? norm(cidadeEl.value) : '';
+
+    const localMatches = allAddresses
+      .filter((it) => {
+        const hay = norm(it.label + ' ' + it.bairro + ' ' + it.cidade);
+        return !q ? (!cityFilter || hay.includes(cityFilter)) : hay.includes(q);
+      })
+      .map((it) => (typedNum ? { ...it, numero: typedNum } : it));
+
+    showSuggestionItems(localMatches);
+
+    clearTimeout(searchTimer);
+    if (q.length >= 3) {
+      if (!localMatches.length) {
+        suggestEl.innerHTML = '<div style="padding:10px 12px;font-size:13px;color:#64748b">Buscando ruas em Embu das Artes, Taboão da Serra e Pirajuçara…</div>';
+        suggestEl.classList.add('open');
+      }
+      const seq = ++searchSeq;
+      searchTimer = setTimeout(() => searchRemoteStreets(raw, seq, localMatches), 250);
+    }
+  }
+
+  buscaEl.addEventListener('input', () => renderSuggestions(buscaEl.value));
+  buscaEl.addEventListener('focus', () => renderSuggestions(buscaEl.value));
+  document.addEventListener('click', (e) => {
+    if (!suggestEl.contains(e.target) && e.target !== buscaEl) suggestEl.classList.remove('open');
+  });
+
+  async function lookupCep() {
+    const raw = String(cepEl?.value || '').replace(/\D/g, '');
+    if (raw.length !== 8) {
+      setStatus('Informe um CEP válido com 8 dígitos (ex.: 06803-000 ou 06754-000).', 'warn');
+      return;
+    }
+    setStatus('Buscando CEP ' + raw.slice(0, 5) + '-' + raw.slice(5) + '…', '');
+    try {
+      const resp = await fetch('https://viacep.com.br/ws/' + raw + '/json/');
+      const data = await resp.json();
+      if (data.erro) {
+        setStatus('CEP não encontrado. Você pode buscar a rua manualmente abaixo.', 'warn');
+        return;
+      }
+      const cidade = data.localidade || 'Embu das Artes';
+      const bairro = data.bairro || '';
+      const rua = data.logradouro || '';
+      const uf = data.uf || 'SP';
+      const cNorm = norm(cidade + ' ' + bairro);
+      const inRadius = uf === 'SP' && (
+        cNorm.includes('embu') ||
+        cNorm.includes('taboao') ||
+        cNorm.includes('pirajucara') ||
+        cNorm.includes('campo limpo') ||
+        cNorm.includes('capao redondo')
+      );
+      if (cidadeEl) {
+        if (cNorm.includes('pirajucara')) cidadeEl.value = 'Pirajuçara';
+        else if (cNorm.includes('taboao')) cidadeEl.value = 'Taboão da Serra';
+        else cidadeEl.value = 'Embu das Artes';
+      }
+      if (bairroEl) bairroEl.value = bairro;
+      if (rua) buscaEl.value = rua;
+      const node = mapToNearestNode(rua, cidade, bairro);
+      destSel.value = node;
+      const optText = destSel.options[destSel.selectedIndex]?.text || '';
+      if (inRadius) {
+        setStatus('✓ CEP localizado: ' + (rua ? rua + ', ' : '') + bairro + ' — ' + cidade + '/' + uf + ' · Rota: ' + optText, 'ok');
+      } else {
+        setStatus('⚠ CEP fora do raio principal (' + cidade + '/' + uf + '). Raio atendido: Embu das Artes, Taboão da Serra e Pirajuçara.', 'warn');
+      }
+    } catch {
+      setStatus('Não foi possível consultar o CEP agora. Use a busca por rua abaixo.', 'warn');
+    }
+  }
+
+  if (btnCep) btnCep.onclick = lookupCep;
+  if (cepEl) {
+    cepEl.addEventListener('input', () => {
+      const digits = cepEl.value.replace(/\D/g, '').slice(0, 8);
+      cepEl.value = digits.length > 5 ? digits.slice(0, 5) + '-' + digits.slice(5) : digits;
+      if (digits.length === 8) lookupCep();
+    });
+  }
+})();

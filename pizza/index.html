@@ -7,22 +7,27 @@
     <title>Pizzaria Bella Napoli - A Melhor Pizza da Cidade</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=5">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body><div style="position:fixed;bottom:0;left:0;background:#172441;color:white;font-size:12px;padding:5px 12px;z-index:1100;pointer-events:none">Cardápio de teste · Sem cobrança</div>
     <!-- Header Fixo -->
     <header class="header" id="header">
         <div class="header-container">
             <div class="logo">
-                <span class="logo-icon"></span>
-                <span class="logo-text">Bella Napoli</span>
+                <span class="logo-crest"><strong>BELLA NAPOLI</strong><small>PIZZERIA</small></span>
             </div>
+            <nav class="desktop-nav">
+                <a href="#sabores">Cardápio</a>
+                <a href="#wheel-section">Monte a Sua</a>
+                <a href="#entrega-info">Entrega</a>
+                <a href="#bebidas">Bebidas</a>
+            </nav>
             <div class="header-actions">
                 <button class="btn-cart-header" onclick="abrirCarrinho()">
-                    <svg aria-label="Carrinho" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></svg><span class="cart-count" id="cartCount">0</span>
+                    <svg aria-label="Carrinho" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></svg><span class="cart-count" id="cartCount">0</span>
                 </button>
-                <button class="btn-pedido-header" onclick="scrollToSection('cta')">Peça Agora</button>
+                <button class="btn-pedido-header" onclick="scrollToSection('sabores')">Pedir Agora</button>
             </div>
             <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
                 <span></span>
@@ -37,19 +42,95 @@
         <a href="#hero" onclick="closeMenu()">Início</a>
         <a href="#sabores" onclick="closeMenu()">Pizzas</a>
         <a href="#bebidas" onclick="closeMenu()">Bebidas</a>
-        <a href="#diferenciais" onclick="closeMenu()">Diferenciais</a>
+        <a href="#entrega-info" onclick="closeMenu()">Entrega</a>
         <a href="#cta" onclick="closeMenu()">Fazer Pedido</a>
     </nav>
 
-    <!-- Seção Hero -->
+    <!-- Seção Hero com Fotografia Real -->
     <section class="hero" id="hero">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <h1 class="hero-title">A Melhor Pizza da Cidade </h1>
-            <p class="hero-subtitle">Sabor artesanal, ingredientes frescos e entrega rápida.</p>
-            <div class="hero-buttons">
-                <button class="btn btn-primary" onclick="scrollToSection('sabores')">VER CARDÁPIO</button>
-                <button class="btn btn-secondary" onclick="abrirCarrinho()">MEU CARRINHO</button>
+        <div class="hero-scrim"></div>
+        <div class="hero-inner">
+            <div class="hero-copy">
+                <span class="hero-script">Super Deliciosa</span>
+                <h1 class="hero-display">Pizza</h1>
+                <p class="hero-tagline">Forno a Lenha · Embu das Artes</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('sabores')">PEDIR AGORA</button>
+                    <button class="btn btn-secondary" onclick="abrirCarrinho()">MEU CARRINHO</button>
+                </div>
+            </div>
+            <div class="hero-chalk-seal" aria-hidden="true">
+                <strong>FORNO</strong>
+                <span>A LENHA</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Interativa: Escolha sua Pizza Favorita -->
+    <section class="wheel-section" id="wheel-section">
+        <div class="container">
+            <h2 class="wheel-title">ESCOLHA SUA PIZZA FAVORITA</h2>
+            <div class="size-selector" role="group" aria-label="Tamanho da pizza">
+                <span class="size-label">SELECIONE O TAMANHO</span>
+                <div class="size-pills">
+                    <button type="button" class="size-pill" onclick="setWheelSize(this)">P</button>
+                    <button type="button" class="size-pill active" onclick="setWheelSize(this)">M</button>
+                    <button type="button" class="size-pill" onclick="setWheelSize(this)">G</button>
+                    <button type="button" class="size-pill" onclick="setWheelSize(this)">GG</button>
+                </div>
+            </div>
+            <div class="wheel-stage">
+                <div class="wheel-arc-ring">
+                    <button type="button" class="wheel-tab wt-0 active" onclick="selectWheelFlavor(0, 'Margherita', 39.90, this)">MARGHERITA</button>
+                    <button type="button" class="wheel-tab wt-1" onclick="selectWheelFlavor(1, 'Calabresa Especial', 44.90, this)">CALABRESA</button>
+                    <button type="button" class="wheel-tab wt-2" onclick="selectWheelFlavor(2, 'Quatro Queijos', 49.90, this)">QUATRO QUEIJOS</button>
+                    <button type="button" class="wheel-tab wt-3" onclick="selectWheelFlavor(3, 'Frango com Catupiry', 46.90, this)">FRANGO CATUPIRY</button>
+                </div>
+                <div class="wheel-crop">
+                    <div class="wheel-pizza" id="wheelPizza"></div>
+                </div>
+                <div class="wheel-cta-bar">
+                    <span id="wheelSelection">Margherita · R$ 39,90</span>
+                    <button type="button" class="btn-wheel-add" id="wheelAddBtn" onclick="addToCart(window.__wheelName || 'Margherita', window.__wheelPrice || 39.90, 'pizza')">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Entrega e Acompanhamento -->
+    <section class="entrega-info" id="entrega-info">
+        <div class="container">
+            <div class="hanging-bar">
+                <span class="hb-brand">BELLA NAPOLI</span>
+                <span class="hb-mid">Embu das Artes · Entrega Integrada com Rota Inteligente</span>
+                <button type="button" class="hb-btn" onclick="scrollToSection('sabores')">PEDIR ONLINE</button>
+            </div>
+            <div class="timeline-bar">
+                <div class="t-step active"><i class="t-dot"></i><small>PEDIDO RECEBIDO</small></div>
+                <div class="t-step active"><i class="t-dot"></i><small>NO FORNO</small></div>
+                <div class="t-step active"><i class="t-dot"></i><small>ROTA IA</small></div>
+                <div class="t-step"><i class="t-dot"></i><small>A CAMINHO</small></div>
+                <div class="t-step"><i class="t-dot"></i><small>ENTREGUE</small></div>
+            </div>
+            <div class="entrega-grid">
+                <div class="entrega-map-card">
+                    <div class="mini-map-visual">
+                        <div class="mini-pin">R</div>
+                        <svg viewBox="0 0 260 130" width="100%" height="100%" aria-hidden="true">
+                            <path d="M18 98 Q 85 30, 142 66 T 242 32" fill="none" stroke="#fc5729" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+                            <circle cx="142" cy="66" r="6" fill="#193464"/>
+                            <circle cx="242" cy="32" r="7" fill="#087861"/>
+                        </svg>
+                    </div>
+                    <div class="entrega-address">
+                        <h3>BELLA NAPOLI · CENTRO</h3>
+                        <p>Av. Jacinto Ribeiro · Embu das Artes, SP</p>
+                        <p><strong>Horário:</strong> Ter a Dom · 18h às 23h30</p>
+                    </div>
+                </div>
+                <div class="entrega-scooter">
+                    <img src="img/courier.jpg" alt="Entregador Bella Napoli" class="courier-img">
+                </div>
             </div>
         </div>
     </section>
@@ -219,23 +300,14 @@
         </div>
     </section>
 
-    <!-- Seção CTA Final -->
-    <section class="cta" id="cta">
-        <div class="container">
-            <h2 class="cta-title">Peça agora e receba quentinha na sua casa!</h2>
-            <button class="btn btn-cta" onclick="abrirCarrinho()">VER MEU CARRINHO</button>
-            
-            <div class="contact-buttons">
-                <a href="https://wa.me/5511999999999?text=Olá! Gostaria de fazer um pedido" class="contact-btn whatsapp" target="_blank">
-                    <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-                    </svg>
-                    <span>WhatsApp</span>
-                </a>
-                <a href="tel:+5511999999999" class="contact-btn phone">
-                    <span class="contact-icon"></span>
-                    <span>(11) 99999-9999</span>
-                </a>
+    <!-- Seção CTA Final com Fotografia Real -->
+    <section class="cta cta-promo" id="cta">
+        <div class="cta-promo-inner">
+            <div class="cta-promo-copy">
+                <span class="promo-kicker">ENTREGA RÁPIDA · EMBU DAS ARTES</span>
+                <h2 class="promo-title">DELICIOUS<br><span>PIZZA</span></h2>
+                <p class="promo-sub">Peça agora e acompanhe sua entrega otimizada pelo Sabor Express.</p>
+                <button class="btn btn-cta" onclick="abrirCarrinho()">VER MEU CARRINHO</button>
             </div>
         </div>
     </section>
@@ -659,7 +731,98 @@
         <span id="notificationText"></span>
     </div>
 
-    <style>dialog{margin:auto;width:min(92vw,430px);padding:24px;border:0;border-radius:20px;color:#23243c}dialog::backdrop{background:#0008}dialog select,dialog button{width:100%;padding:12px;border-radius:10px;margin:8px 0;font:inherit}dialog button{background:#c52d18;color:white;border:0;cursor:pointer}dialog p{margin:12px 0}</style><dialog id="delivery"><h2>Entrega de teste</h2><p id="items"></p>Selecione uma rua em Embu das Artes<select id="dest"><option value="">Escolher rua</option><option value="2428">Alameda Fernando Batista Medina</option><option value="2548">Alameda Tipuanas</option><option value="1754">Alameda dos Cedros</option><option value="913">Alameda dos Ipês</option><option value="1758">Alameda dos Jacarandas</option><option value="2502">Avenida Elias Yazbek</option><option value="2522">Avenida Fernando Batista Medina</option><option value="2482">Avenida Isaltino Victor de Moraes</option><option value="1871">Avenida Jacinto Ribeiro</option><option value="2372">Avenida João Batista Medina</option><option value="2437">Avenida São Paulo</option><option value="2567">Avenida Vereador Jorge de Souza</option><option value="268">Beco do Galvão</option><option value="1998">Estrada Kaiko</option><option value="2579">Estrada Professor Cãndido Motta Filho</option><option value="1046">Estrada dos Orquidófilos</option><option value="2193">Estrada para Votorantim</option><option value="1044">Praça Alberto da Veiga Guignard</option><option value="2017">Rua 1 de Maio</option><option value="2023">Rua 24 de Agosto</option><option value="2121">Rua Adelardo Caiuby</option><option value="172">Rua Alagoas</option><option value="2492">Rua Alberto Giosa</option><option value="1975">Rua Aleardo Carpi</option><option value="1355">Rua Alexandre Kanduo</option><option value="1014">Rua Alexandrina Bechara Bassith</option><option value="1022">Rua Almeida Júnior</option><option value="427">Rua Amazonas</option><option value="910">Rua Andronico dos Prazeres Gonçalves</option><option value="2197">Rua Andrônico dos Prazeres Gonçalves</option><option value="1002">Rua Antenor Carlos Vaz</option><option value="2395">Rua Bahia</option><option value="1678">Rua Belo Horizonte</option><option value="2139">Rua Carmem Miranda</option><option value="1968">Rua Casa da Benção</option><option value="605">Rua Castro Alves</option><option value="121">Rua Claudionor Assis Dias</option><option value="2564">Rua Cometa</option><option value="1766">Rua Constelação</option><option value="2560">Rua Copicchia</option><option value="1169">Rua Cássio M Boi</option><option value="2288">Rua Cândido Portinari</option><option value="1244">Rua Dalve de Oliveira</option><option value="2478">Rua Domingos de Paschoal</option><option value="1484">Rua Dona Aurora Amaral de Araújo</option><option value="1011">Rua Dona Bernardina</option><option value="1110">Rua Dona Jandira Sodré</option><option value="1711">Rua Emílio Di Cavalcanti</option><option value="405">Rua Francisco Alves</option><option value="2458">Rua Francisco Júlio de Castro</option><option value="542">Rua Francisco Simões Gonçalves</option><option value="1717">Rua Georgina Albuquerque</option><option value="1280">Rua Ghers Stemberg Isidoro</option><option value="818">Rua José de Alencar</option><option value="1773">Rua Jupiter</option><option value="1028">Rua Largo Vinte e Um de Abril</option><option value="2468">Rua Lazar Segall</option><option value="1020">Rua Licia Borges</option><option value="2430">Rua Luiz de Almeida Carvalho</option><option value="2109">Rua Lívio Abramo</option><option value="1017">Rua Machado de Assis</option><option value="2400">Rua Mar Indíco</option><option value="2281">Rua Mar Vermelho</option><option value="2306">Rua Mato Grosso</option><option value="1748">Rua Matões</option><option value="643">Rua Mercurio</option><option value="2126">Rua Minas Gerais</option><option value="1900">Rua Muni Steinberg</option><option value="868">Rua Netuno</option><option value="2422">Rua Nossa Senhora do Rosário</option><option value="1282">Rua Oswaldo Bellintani</option><option value="2593">Rua Padre Belchior de Pontes</option><option value="1367">Rua Padre João Alvares</option><option value="2557">Rua Paraná</option><option value="2417">Rua Paulo do Vale</option><option value="450">Rua Pernambuco</option><option value="381">Rua Piauí</option><option value="898">Rua Plutão</option><option value="1436">Rua Pola de Rezende</option><option value="2589">Rua Quirinho da Silva</option><option value="1817">Rua Ranulfo Lira</option><option value="1038">Rua Rebolo Gonzales</option><option value="1934">Rua Rio Grande do Norte</option><option value="400">Rua Rio Grande do Sul</option><option value="195">Rua Rio de Janeiro</option><option value="707">Rua Salim Neme Bassith</option><option value="1963">Rua Santa Catarina</option><option value="749">Rua Saturno</option><option value="1770">Rua Seity Kikuty</option><option value="323">Rua Sergipe</option><option value="854">Rua Solano Trindade</option><option value="1532">Rua São Luiz</option><option value="1007">Rua Tarsila do Amaral</option><option value="2477">Rua Tarsila do Amarel</option><option value="488">Rua Thomaz Santa Rosa</option><option value="1999">Rua Venus</option><option value="303">Rua Vicente Celestino</option><option value="522">Rua Yoshiya Takaoka</option><option value="2491">Rua da Emancipação</option><option value="1033">Rua da Matriz</option><option value="1652">Rua da Repartição</option><option value="1875">Rua do Virgilio</option><option value="1225">Rua dos Advogados</option><option value="2131">Rua dos Agronomos</option><option value="2584">Rua dos Artistas</option><option value="1217">Rua dos Bancários</option><option value="1212">Rua dos Diplomatas</option><option value="1219">Rua dos Economistas</option><option value="1735">Rua dos Edificadores</option><option value="1209">Rua dos Técnicos</option><option value="27">Vereda das Hortências</option><option value="1634">Vereda das Tulipas</option><option value="1736">Viela Dulce Maria</option></select><small>Simulação sem cobrança ou entrega física. Pontos na mesma rua são agrupados.</small><p id="message"></p><button id="sendOrder">Confirmar pedido de teste</button><button onclick="this.parentNode.close()">Voltar</button></dialog><dialog id="done"><h2 id="receipt"></h2><p>Simulação concluída. Nenhuma cobrança foi feita.</p><button onclick="this.parentNode.close()">Fechar</button></dialog><script src="script.js?v=5"></script>
+    <style>
+      dialog{margin:auto;width:min(94vw,560px);max-height:92vh;overflow-y:auto;padding:24px 26px;border:1px solid #f1dfd0;border-radius:22px;color:#1e293b;background:linear-gradient(180deg,#ffffff,#fffaf5);box-shadow:0 24px 64px rgba(17,9,10,.4);animation:scaleIn .25s ease}
+      dialog::backdrop{background:rgba(17,9,10,.65);backdrop-filter:blur(4px)}
+      dialog h2{margin:0 0 4px;color:#171b21;font-size:22px}
+      dialog p{margin:6px 0 12px}
+      .del-sub{font-size:13px;color:#64748b;margin-bottom:14px}
+      .del-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .del-full{grid-column:1 / -1}
+      .del-field label{display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+      .del-field input,.del-field select{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid #e2d5c8;background:#fff;font:inherit;font-size:14px;color:#1e293b;outline:none;transition:border-color .2s}
+      .del-field input:focus,.del-field select:focus{border-color:#ea580c}
+      .del-cep-row{display:flex;gap:8px}
+      .del-cep-row button{width:auto;white-space:nowrap;padding:10px 14px;margin:0;background:#171b21;color:#fbbf24;font-size:13px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+      .del-suggest{position:relative}
+      .del-suggest-list{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid #e2d5c8;border-radius:12px;box-shadow:0 14px 30px rgba(15,23,42,.15);max-height:190px;overflow-y:auto;z-index:20;display:none}
+      .del-suggest-list.open{display:block}
+      .del-suggest-item{padding:9px 12px;cursor:pointer;border-bottom:1px solid #f1f5f9;font-size:13px;text-align:left;background:#fff;color:#1e293b;width:100%;border-left:0;border-right:0;border-top:0;border-radius:0;margin:0;box-shadow:none;font-weight:500}
+      .del-suggest-item:hover{background:#fff7ed;color:#c2410c;transform:none;box-shadow:none}
+      .del-suggest-item small{display:block;color:#64748b;font-size:11px}
+      .del-status{font-size:12.5px;padding:8px 12px;border-radius:10px;margin:10px 0 4px;background:#f8fafc;color:#475569;border:1px solid #e2e8f0}
+      .del-status.ok{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+      .del-status.warn{background:#fffbeb;color:#92400e;border-color:#fde68a}
+      .del-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+      .del-actions button{width:100%;padding:13px 14px;border-radius:12px;margin:0;font:inherit;font-weight:700;border:0;cursor:pointer;transition:transform .18s ease,box-shadow .2s ease}
+      #sendOrder{background:linear-gradient(135deg,#c52d18,#e44926);color:#fff;box-shadow:0 8px 20px rgba(197,45,24,.28)}
+      #sendOrder:hover{transform:translateY(-1px)}
+      .del-back{background:#e2e8f0;color:#334155}
+      @media(max-width:540px){.del-grid,.del-actions{grid-template-columns:1fr}}
+    </style>
+    <dialog id="delivery">
+      <h2>Finalizar Entrega</h2>
+      <p id="items" style="font-weight:600;color:#c52d18;margin-bottom:4px"></p>
+      <div class="del-sub">Raio de entrega: <strong>Embu das Artes · Taboão da Serra · Pirajuçara (SP)</strong></div>
+      <div class="del-grid">
+        <div class="del-field">
+          <label for="delNome">Nome completo</label>
+          <input id="delNome" type="text" placeholder="Seu nome">
+        </div>
+        <div class="del-field">
+          <label for="delTel">WhatsApp / Telefone</label>
+          <input id="delTel" type="tel" placeholder="(11) 99999-9999">
+        </div>
+        <div class="del-field">
+          <label for="delCep">CEP (busca automática)</label>
+          <div class="del-cep-row">
+            <input id="delCep" type="text" maxlength="9" placeholder="06803-000">
+            <button type="button" id="btnCep">Buscar</button>
+          </div>
+        </div>
+        <div class="del-field">
+          <label for="delEstado">Estado</label>
+          <select id="delEstado">
+            <option value="SP" selected>SP — São Paulo</option>
+          </select>
+        </div>
+        <div class="del-field">
+          <label for="delCidade">Cidade / Região</label>
+          <select id="delCidade">
+            <option value="Embu das Artes">Embu das Artes</option>
+            <option value="Taboão da Serra">Taboão da Serra</option>
+            <option value="Pirajuçara">Pirajuçara (Taboão / Embu / SP)</option>
+          </select>
+        </div>
+        <div class="del-field">
+          <label for="delBairro">Bairro</label>
+          <input id="delBairro" type="text" placeholder="Ex.: Centro, Pirajuçara, Parque Luiza">
+        </div>
+        <div class="del-field del-full del-suggest">
+          <label for="delBusca">Buscar rua, avenida ou bairro (Embu, Taboão, Pirajuçara)</label>
+          <input id="delBusca" type="text" autocomplete="off" placeholder="Digite o nome da rua ou bairro para buscar…">
+          <div class="del-suggest-list" id="delSuggest"></div>
+        </div>
+        <div class="del-field">
+          <label for="delNumero">Número</label>
+          <input id="delNumero" type="text" placeholder="Ex.: 240">
+        </div>
+        <div class="del-field">
+          <label for="delComp">Complemento / Ref.</label>
+          <input id="delComp" type="text" placeholder="Apto, bloco, portão…">
+        </div>
+        <div class="del-field del-full">
+          <label for="dest">Ponto de rota no mapa (Sabor Express)</label>
+          <select id="dest"><option value="">Escolher rua</option><option value="2428">Alameda Fernando Batista Medina</option><option value="2548">Alameda Tipuanas</option><option value="1754">Alameda dos Cedros</option><option value="913">Alameda dos Ipês</option><option value="1758">Alameda dos Jacarandas</option><option value="2502">Avenida Elias Yazbek</option><option value="2522">Avenida Fernando Batista Medina</option><option value="2482">Avenida Isaltino Victor de Moraes</option><option value="1871">Avenida Jacinto Ribeiro</option><option value="2372">Avenida João Batista Medina</option><option value="2437">Avenida São Paulo</option><option value="2567">Avenida Vereador Jorge de Souza</option><option value="268">Beco do Galvão</option><option value="1998">Estrada Kaiko</option><option value="2579">Estrada Professor Cãndido Motta Filho</option><option value="1046">Estrada dos Orquidófilos</option><option value="2193">Estrada para Votorantim</option><option value="1044">Praça Alberto da Veiga Guignard</option><option value="2017">Rua 1 de Maio</option><option value="2023">Rua 24 de Agosto</option><option value="2121">Rua Adelardo Caiuby</option><option value="172">Rua Alagoas</option><option value="2492">Rua Alberto Giosa</option><option value="1975">Rua Aleardo Carpi</option><option value="1355">Rua Alexandre Kanduo</option><option value="1014">Rua Alexandrina Bechara Bassith</option><option value="1022">Rua Almeida Júnior</option><option value="427">Rua Amazonas</option><option value="910">Rua Andronico dos Prazeres Gonçalves</option><option value="2197">Rua Andrônico dos Prazeres Gonçalves</option><option value="1002">Rua Antenor Carlos Vaz</option><option value="2395">Rua Bahia</option><option value="1678">Rua Belo Horizonte</option><option value="2139">Rua Carmem Miranda</option><option value="1968">Rua Casa da Benção</option><option value="605">Rua Castro Alves</option><option value="121">Rua Claudionor Assis Dias</option><option value="2564">Rua Cometa</option><option value="1766">Rua Constelação</option><option value="2560">Rua Copicchia</option><option value="1169">Rua Cássio M Boi</option><option value="2288">Rua Cândido Portinari</option><option value="1244">Rua Dalve de Oliveira</option><option value="2478">Rua Domingos de Paschoal</option><option value="1484">Rua Dona Aurora Amaral de Araújo</option><option value="1011">Rua Dona Bernardina</option><option value="1110">Rua Dona Jandira Sodré</option><option value="1711">Rua Emílio Di Cavalcanti</option><option value="405">Rua Francisco Alves</option><option value="2458">Rua Francisco Júlio de Castro</option><option value="542">Rua Francisco Simões Gonçalves</option><option value="1717">Rua Georgina Albuquerque</option><option value="1280">Rua Ghers Stemberg Isidoro</option><option value="818">Rua José de Alencar</option><option value="1773">Rua Jupiter</option><option value="1028">Rua Largo Vinte e Um de Abril</option><option value="2468">Rua Lazar Segall</option><option value="1020">Rua Licia Borges</option><option value="2430">Rua Luiz de Almeida Carvalho</option><option value="2109">Rua Lívio Abramo</option><option value="1017">Rua Machado de Assis</option><option value="2400">Rua Mar Indíco</option><option value="2281">Rua Mar Vermelho</option><option value="2306">Rua Mato Grosso</option><option value="1748">Rua Matões</option><option value="643">Rua Mercurio</option><option value="2126">Rua Minas Gerais</option><option value="1900">Rua Muni Steinberg</option><option value="868">Rua Netuno</option><option value="2422">Rua Nossa Senhora do Rosário</option><option value="1282">Rua Oswaldo Bellintani</option><option value="2593">Rua Padre Belchior de Pontes</option><option value="1367">Rua Padre João Alvares</option><option value="2557">Rua Paraná</option><option value="2417">Rua Paulo do Vale</option><option value="450">Rua Pernambuco</option><option value="381">Rua Piauí</option><option value="898">Rua Plutão</option><option value="1436">Rua Pola de Rezende</option><option value="2589">Rua Quirinho da Silva</option><option value="1817">Rua Ranulfo Lira</option><option value="1038">Rua Rebolo Gonzales</option><option value="1934">Rua Rio Grande do Norte</option><option value="400">Rua Rio Grande do Sul</option><option value="195">Rua Rio de Janeiro</option><option value="707">Rua Salim Neme Bassith</option><option value="1963">Rua Santa Catarina</option><option value="749">Rua Saturno</option><option value="1770">Rua Seity Kikuty</option><option value="323">Rua Sergipe</option><option value="854">Rua Solano Trindade</option><option value="1532">Rua São Luiz</option><option value="1007">Rua Tarsila do Amaral</option><option value="2477">Rua Tarsila do Amarel</option><option value="488">Rua Thomaz Santa Rosa</option><option value="1999">Rua Venus</option><option value="303">Rua Vicente Celestino</option><option value="522">Rua Yoshiya Takaoka</option><option value="2491">Rua da Emancipação</option><option value="1033">Rua da Matriz</option><option value="1652">Rua da Repartição</option><option value="1875">Rua do Virgilio</option><option value="1225">Rua dos Advogados</option><option value="2131">Rua dos Agronomos</option><option value="2584">Rua dos Artistas</option><option value="1217">Rua dos Bancários</option><option value="1212">Rua dos Diplomatas</option><option value="1219">Rua dos Economistas</option><option value="1735">Rua dos Edificadores</option><option value="1209">Rua dos Técnicos</option><option value="27">Vereda das Hortências</option><option value="1634">Vereda das Tulipas</option><option value="1736">Viela Dulce Maria</option></select>
+        </div>
+      </div>
+      <div class="del-status" id="delStatus">Digite o CEP ou busque qualquer rua de Embu das Artes, Taboão da Serra ou Pirajuçara.</div>
+      <p id="message" style="color:#c52d18;font-weight:600;margin:6px 0"></p>
+      <div class="del-actions">
+        <button type="button" class="del-back" onclick="document.getElementById('delivery').close()">Voltar</button>
+        <button type="button" id="sendOrder">Confirmar pedido de teste</button>
+      </div>
+    </dialog><dialog id="done"><h2 id="receipt"></h2><p>Simulação concluída. Nenhuma cobrança foi feita.</p><button onclick="this.parentNode.close()" style="width:100%;padding:12px;border-radius:12px;border:0;background:#171b21;color:#fbbf24;font-weight:700;cursor:pointer">Fechar</button></dialog><script>window.__wheelName='Margherita';window.__wheelPrice=39.90;function setWheelSize(el){document.querySelectorAll('.size-pill').forEach(b=>b.classList.remove('active'));el.classList.add('active')}function selectWheelFlavor(idx,name,price,el){document.querySelectorAll('.wheel-tab').forEach(b=>b.classList.remove('active'));el.classList.add('active');window.__wheelName=name;window.__wheelPrice=price;const pos=['0 0','100% 0','0 100%','100% 100%'][idx]||'0 0';const wp=document.getElementById('wheelPizza');if(wp){wp.style.backgroundPosition=pos;wp.style.transform='rotate('+(idx*90)+'deg)'}const lbl=document.getElementById('wheelSelection');if(lbl)lbl.textContent=name+' · R$ '+price.toFixed(2).replace('.',',')}</script><script src="script.js?v=8"></script>
   
 </body>
 </html>
